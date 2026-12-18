@@ -720,10 +720,10 @@
   <p>自己破産・個人再生手続き　依頼者情報入力フォーム</p>
 </header>
 
-<!-- ===== 弁護士セットアップ画面 ===== -->
+<!-- ===== 司法書士セットアップ画面 ===== -->
 <div id="setup-screen">
   <div class="setup-wrap">
-    <div class="setup-badge">弁護士記入欄</div>
+    <div class="setup-badge">司法書士記入欄</div>
     <h2 class="setup-title">フォーム送付前の準備</h2>
     <p class="setup-desc">
       依頼者に送付する前に、借入先と借入時期を入力してください。<br>
@@ -773,7 +773,7 @@
         </div>
         <div id="url-char-count" style="font-size:11px;color:#888;margin-top:4px;text-align:right;"></div>
         <div id="copy-success" class="copy-success" style="display:none;">✓ コピーしました（<span id="copied-char-count"></span>文字）　LINEまたはメールに貼り付けてください</div>
-        <div class="url-panel-note">※ このURLを開いた依頼者には、弁護士記入欄は表示されません。</div>
+        <div class="url-panel-note">※ このURLを開いた依頼者には、司法書士記入欄は表示されません。</div>
       </div>
     </div>
   </div>
@@ -1921,7 +1921,7 @@
         <div id="history-list">
           <div class="history-placeholder">
             <div style="text-align:center;padding:32px;color:var(--text-muted);font-size:13px;background:var(--section-bg);border-radius:6px;border:1px dashed var(--border);">
-              弁護士が借入先を登録後、ここに各借入先の記入欄が自動表示されます。
+              司法書士が借入先を登録後、ここに各借入先の記入欄が自動表示されます。
             </div>
           </div>
         </div>
@@ -1951,7 +1951,7 @@
     <div id="state-done" style="display:none;">
       <div class="success-icon">✓</div>
       <h2>送信が完了しました</h2>
-      <p>ご入力いただきありがとうございます。<br>担当弁護士にデータが届きました。<br>このページは閉じていただいて構いません。</p>
+      <p>ご入力いただきありがとうございます。<br>担当司法書士にデータが届きました。<br>このページは閉じていただいて構いません。</p>
     </div>
     <!-- 送信失敗 -->
     <div id="state-error" style="display:none;">
@@ -2140,7 +2140,7 @@ function showCopySuccess() {
 function initFromUrl() {
   const params = new URLSearchParams(window.location.search);
   const d = params.get('d');
-  if(!d) return; // パラメータなし＝弁護士セットアップ画面を表示
+  if(!d) return; // パラメータなし＝司法書士セットアップ画面を表示
 
   try {
     const payload = JSON.parse(decodeURIComponent(d));
@@ -2163,7 +2163,7 @@ function initFromUrl() {
     }
     buildHistoryBlocks(creditors);
 
-    // 弁護士画面を非表示にして依頼者フォームを表示
+    // 司法書士画面を非表示にして依頼者フォームを表示
     document.getElementById('setup-screen').style.display = 'none';
     document.getElementById('main-form-area').classList.add('active');
     updateProgress();
